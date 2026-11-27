@@ -35,13 +35,13 @@
       maxBytes: 25 * 1024 * 1024
     },
 
-    discovery: { name: 'Discovery call', fee: 150, note: '30-minute call. Credited to any package you book.' },
+    discovery: { name: 'Discovery call', fee: 300,note: '30-minute call. Credited to any package you book.' },
 
     // Tier fees from the brief. `milestones` durations (weeks, min–max) are assumptions.
     tiers: {
       manuscript_review: {
         name: 'Manuscript review',
-        fee: 1500,
+        fee: 3000,
         note: 'Structural and line-edit notes on up to 60,000 words. Two revision rounds.',
         milestones: [
           { name: 'Agreement, disclosure & conflict check', min: 1, max: 2 },
@@ -51,7 +51,7 @@
       },
       co_writing: {
         name: 'Co-writing partnership',
-        fee: 7500,
+        fee: 15000,
         note: 'Outline, chapter drafts from interviews, three revision rounds.',
         milestones: [
           { name: 'Agreement, disclosure & conflict check', min: 1, max: 2 },
@@ -62,7 +62,7 @@
       },
       full_publishing: {
         name: 'Full publishing package',
-        fee: 12000,
+        fee: 24000,
         note: 'Co-writing plus ISBN setup, typesetting, cover coordination, e-book and print distribution setup, and a launch plan.',
         milestones: [
           { name: 'Agreement, disclosure & conflict check', min: 1, max: 2 },
@@ -76,7 +76,7 @@
       },
       articles: {
         name: 'Thought-leadership article',
-        fee: 800,
+        fee: 1600,
         perUnit: true,
         note: 'Byline op-ed or article drafted in your voice, one per piece.',
         milestones: [

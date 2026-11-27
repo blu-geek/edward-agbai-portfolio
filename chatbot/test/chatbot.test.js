@@ -51,7 +51,7 @@ test('widget is appended to <body>, not inside a section', () => {
 // ---- Answers come only from the brief ---------------------------------------
 test('package answer states every fee from the brief', () => {
   const text = flows.nodes.faq_packages.say.join('\n');
-  for (const f of ['$150', '$1,500', '$7,500', '$12,000', '$800']) assert.ok(text.includes(f), f);
+  for (const f of ['$300', '$3,000', '$15,000', '$24,000', '$1,600']) assert.ok(text.includes(f), f);
   assert.ok(text.includes('60,000'));
   assert.ok(text.toLowerCase().includes('no payment is taken until'));
 });

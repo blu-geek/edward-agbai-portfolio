@@ -39,10 +39,17 @@ test('publishing form uses the same Web3Forms key as the contact form, with its 
 
 test('section shows the brief fees for every package', () => {
   const section = html.slice(html.indexOf('id="authorship"'), html.indexOf('<!-- NYXOROS'));
-  for (const fee of [150, 1500, 7500, 12000]) {
+  for (const fee of [300, 3000, 15000, 24000, 1600]) {
     assert.ok(section.includes('$' + fee.toLocaleString('en-CA')), 'missing fee $' + fee);
   }
-  assert.ok(section.includes('$800'), 'missing article add-on fee');
+  assert.ok(!/free discovery/i.test(section), 'discovery call is paid');
+});
+
+test('page fees and config fees agree', () => {
+  const section = html.slice(html.indexOf('id="authorship"'), html.indexOf('<!-- NYXOROS'));
+  const shown = (section.match(/\$[\d,]+/g) || []).map((s) => Number(s.replace(/[$,]/g, ''))).sort((a, b) => a - b);
+  const configured = [cfg.discovery.fee, ...Object.values(cfg.tiers).map((t) => t.fee)].sort((a, b) => a - b);
+  assert.deepEqual(shown, configured);
 });
 
 test('section sits between Press and NyxorOS, and the nav links to it', () => {
@@ -58,7 +65,7 @@ test('complete manuscript under 60k words maps to manuscript review', () => {
   const e = scope.estimate({ interest: 'manuscript_review', stage: 'complete', wordCount: 50000 });
   assert.equal(e.status, 'quote');
   assert.equal(e.tierId, 'manuscript_review');
-  assert.equal(e.total, 1500);
+  assert.equal(e.total, 3000);
 });
 
 test('complete manuscript over 60k words gets a custom quote, no invented surcharge', () => {
@@ -71,22 +78,22 @@ test('complete manuscript over 60k words gets a custom quote, no invented surcha
 test('manuscript review requested at idea stage falls back to co-writing with a note', () => {
   const e = scope.estimate({ interest: 'manuscript_review', stage: 'idea' });
   assert.equal(e.tierId, 'co_writing');
-  assert.equal(e.total, 7500);
+  assert.equal(e.total, 15000);
   assert.ok(e.notes.some((n) => n.includes('complete draft')));
 });
 
-test('full publishing maps to $12,000 at any stage', () => {
+test('full publishing maps to $24,000 at any stage', () => {
   for (const stage of ['idea', 'outline', 'partial', 'complete']) {
     const e = scope.estimate({ interest: 'full_publishing', stage, wordCount: 40000 });
     assert.equal(e.tierId, 'full_publishing');
-    assert.equal(e.total, 12000);
+    assert.equal(e.total, 24000);
   }
 });
 
 test('articles add-on multiplies the fee and the per-piece duration', () => {
   const one = scope.estimate({ interest: 'articles', stage: 'idea', articleCount: 1 });
   const three = scope.estimate({ interest: 'articles', stage: 'idea', articleCount: 3 });
-  assert.equal(three.total, 2400);
+  assert.equal(three.total, 4800);
   const perPiece = (e) => e.milestones.find((m) => m.name.includes('per piece'));
   assert.equal(perPiece(three).maxWeeks, perPiece(one).maxWeeks * 3);
 });
@@ -132,6 +139,6 @@ test('milestone durations sum to the reported timeline', () => {
 
 test('discovery call is shown as credited, not added to the package total', () => {
   const e = scope.estimate({ interest: 'co_writing', stage: 'idea' });
-  assert.equal(e.discovery.fee, 150);
-  assert.equal(e.total, 7500);
+  assert.equal(e.discovery.fee, 300);
+  assert.equal(e.total, 15000);
 });
